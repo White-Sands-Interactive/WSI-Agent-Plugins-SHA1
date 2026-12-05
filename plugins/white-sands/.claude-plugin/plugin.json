@@ -6,6 +6,7 @@
   "author": {
     "name": "White Sands Interactive"
   },
-  "license": "UNLICENSED",
-  "icon": "./logo.svg"
+  "license": "MIT",
+  "icon": "./logo.svg",
+  "privacyPolicyUrl": "https://www.whitesandsint.com/privacy"
 }

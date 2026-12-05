@@ -5,7 +5,7 @@
   "author": {
     "name": "White Sands Interactive"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "keywords": ["white-sands", "games", "mcp", "agent-skills"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
