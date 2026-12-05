@@ -6,5 +6,6 @@
   "author": {
     "name": "White Sands Interactive"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "icon": "./logo.svg"
 }

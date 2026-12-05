@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="4096" height="4096">
+  <title>Logo</title>
+  <rect width="500" height="500" fill="#000000"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M 219.00000 105.90000 L 343.93580 230.83580 A 73.18570 73.18570 0 1 1 219.00000 282.58591 L 219.00000 105.90000 Z M 219.00000 176.00000 L 308.96091 265.96091 A 23.51130 23.51130 0 0 1 275.71091 299.21091 L 219.00000 242.50000 L 219.00000 176.00000 Z"/>
+  <clipPath id="leftclip"><rect x="0" y="0" width="219.0" height="500"/></clipPath>
+  <path fill="#ffffff" clip-path="url(#leftclip)" d="M 219.00000 172.42500 L 126.77734 264.64766 A 25.36852 25.36852 0 0 0 162.65384 300.52416 L 219.00000 244.17800 Z"/>
+</svg>
