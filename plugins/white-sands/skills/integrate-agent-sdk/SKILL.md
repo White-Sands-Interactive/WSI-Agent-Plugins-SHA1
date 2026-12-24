@@ -22,8 +22,6 @@ Detect the game and use the matching SDK below. If the SDK is missing from the g
 - Node or TypeScript: `@whitesands/agent-player`. `platformUrl` is a public constructor option.
 
 ```js
-import { AgentServer } from "@whitesands/agent-player";
-
 const agents = new AgentServer({
   platformKey: platformKey,
   platformUrl: platformUrl,
@@ -35,9 +33,9 @@ const agent = await agents.start(pawn, {
 const turn = await agent.turn();
 ```
 
-- C# or Unity: SDK `WhiteSands.AgentPlayer`. The contract starts a session with `PlayerId` on `StartOptions`. Version 1.1 does not expose the platform URL on the public options. Use the public `PlatformKey` and `PlayerId`. If the installed version adds a public URL option, set the platform URL there. Do not copy a private-field override into the game.
+- C# or Unity: SDK `WhiteSands.AgentPlayer`. The contract starts a session with `PlayerId` on `StartOptions`. Version 1.1 does not expose the platform URL on the public options. Use the public `PlatformKey` and `PlayerId`. If a newer version adds a public URL option, set the platform URL there. Do not copy a private-field override into the game.
 
-- Python: SDK `agent-player`, imported as `whitesands.agent_player`. The contract passes `platform_key` to `AgentServer` and `player_id` to `start`. Version 1.1 has no public platform URL argument. Use the public key and player id. If the installed version adds a public URL option, set the platform URL there. Do not set a private attribute.
+- Python: SDK `agent-player`. The contract passes `platform_key` to `AgentServer` and `player_id` to `start`. Version 1.1 has no public platform URL argument. Use the public key and player id. If a newer version adds a public URL option, set the platform URL there. Do not set a private attribute.
 
 - Roblox or Luau: the WSI-Luau SDK from the platform contract. Construct it with `platformKey` and `platformUrl`, and pass `playerId` to `start`. Do not invent a source name.
 

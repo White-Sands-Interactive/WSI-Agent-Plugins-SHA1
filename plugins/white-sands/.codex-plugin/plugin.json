@@ -1,6 +1,6 @@
 {
   "name": "white-sands",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Sign in to a White Sands account from Codex, read games and characters, and wire the game SDK.",
   "author": {
     "name": "White Sands Interactive"
