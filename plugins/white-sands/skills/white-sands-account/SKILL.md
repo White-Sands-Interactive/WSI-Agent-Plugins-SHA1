@@ -26,8 +26,8 @@ If a tool says the grant is missing, the person needs to approve that scope on t
 
 ## Keys
 
-`create_game` returns a new `pk_` secret once. The person stores it outside this chat, in an environment variable such as `WHITE_SANDS_KEY`. Do not write it into source, do not ask them to paste it back, and do not expect a later read to show it again.
+`create_game` returns a new `pk_` secret once. The person stores it outside this chat, in their own environment. Do not write it into source, do not ask them to paste it back, and do not expect a later read to show it again.
 
-If `hasPlatformKey` is true, the game already has a key. Do not ask for it, do not accept it in chat, and do not put it in code. Account access stays on the browser sign-in. The SDK reads `WHITE_SANDS_KEY` from the environment the person sets on their own host. If they paste a `pk_` value, do not store it, repeat it, or use it. Tell them to set the variable themselves and not to send the secret here.
+If `hasPlatformKey` is true, the game already has a key. Do not ask for it, do not accept it in chat, and do not put it in code. Account access stays on the browser sign-in. If they paste a `pk_` value, do not store it, repeat it, or use it. Tell them to store it themselves and not to send the secret here.
 
 Do not call `rotate_platform_key` unless they explicitly agree. Rotation disconnects running games and deletes that game's bring-your-own vendor keys. The tool requires `confirm: true`, the `keys:rotate` grant, and the game owner. A rotated key is a new secret from that signed-in tool, not a secret the person types in.
