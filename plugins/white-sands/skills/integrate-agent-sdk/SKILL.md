@@ -11,13 +11,13 @@ description: >
 
 Read the account with the White Sands MCP tools before writing code. Use `whoami` for `platformUrl`, `list_games` and `get_game` for the game and character ids, and `list_models` before creating a character. Protocol version is 1. One socket can start every character in the game. Each session sends that character's id as `playerId`.
 
-Read the platform key from the person's own environment. Never ask the person to paste a `pk_` secret into chat, and never read one from them. A new game receives its secret once from `create_game`; the person stores it outside this chat. If the game already has a key, leave that value with the person. Call `rotate_platform_key` only after they agree, and only to issue a new secret through the signed-in session. Do not commit a key.
+Never ask the person to paste a `pk_` secret into chat, and never read one from them. A new game receives its secret once from `create_game`; the person stores it outside this chat. If the game already has a key, leave that value with the person. Call `rotate_platform_key` only after they agree, and only to issue a new secret through the signed-in session. Do not commit a key.
 
-`platformUrl` from `whoami` is the platform WebSocket. Local Docker publishes it at `ws://127.0.0.1:8787`. Do not point the SDK at the website origin.
+`platformUrl` from `whoami` is the platform WebSocket. Do not point the SDK at the website origin.
 
 ## Which SDK
 
-Detect the game and use the matching package below. Never add a dependency yourself. If the package is missing, tell the person and let them add it. Do not invent an API the contract tests do not show.
+Detect the game and use the matching SDK below. If the SDK is missing from the game, tell the person and let them add it. Do not invent an API the contract tests do not show.
 
 - Node or TypeScript: `@whitesands/agent-player`. `platformUrl` is a public constructor option.
 
@@ -35,11 +35,11 @@ const agent = await agents.start(pawn, {
 const turn = await agent.turn();
 ```
 
-- C# or Unity: Package `WhiteSands.AgentPlayer`. The contract starts a session with `PlayerId` on `StartOptions`. Version 1.1 does not expose the platform URL on the public options. Use the public `PlatformKey` and `PlayerId`. If the installed version adds a public URL option, set the platform URL there. Do not copy a private-field override into the game.
+- C# or Unity: SDK `WhiteSands.AgentPlayer`. The contract starts a session with `PlayerId` on `StartOptions`. Version 1.1 does not expose the platform URL on the public options. Use the public `PlatformKey` and `PlayerId`. If the installed version adds a public URL option, set the platform URL there. Do not copy a private-field override into the game.
 
-- Python: package `agent-player`, imported as `whitesands.agent_player`. The contract passes `platform_key` to `AgentServer` and `player_id` to `start`. Version 1.1 has no public platform URL argument. Use the public key and player id. If the installed version adds a public URL option, set the platform URL there. Do not set a private attribute.
+- Python: SDK `agent-player`, imported as `whitesands.agent_player`. The contract passes `platform_key` to `AgentServer` and `player_id` to `start`. Version 1.1 has no public platform URL argument. Use the public key and player id. If the installed version adds a public URL option, set the platform URL there. Do not set a private attribute.
 
-- Roblox or Luau: the WSI-Luau SDK from the platform contract. Construct it with `platformKey` and `platformUrl`, and pass `playerId` to `start`. Do not invent a package manager name.
+- Roblox or Luau: the WSI-Luau SDK from the platform contract. Construct it with `platformKey` and `platformUrl`, and pass `playerId` to `start`. Do not invent a source name.
 
 ```lua
 local client = WSI.new({
