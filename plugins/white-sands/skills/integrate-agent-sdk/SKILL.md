@@ -11,13 +11,13 @@ description: >
 
 Read the account with the White Sands MCP tools before writing code. Use `whoami` for `platformUrl`, `list_games` and `get_game` for the game and character ids, and `list_models` before creating a character. Protocol version is 1. One socket can start every character in the game. Each session sends that character's id as `playerId`.
 
-Keep `WHITE_SANDS_KEY` in the environment. The value is the `pk_` secret from `create_game`, from the person if the game already has a key, or from `rotate_platform_key` only after they agree. Do not commit it.
+Reference `WHITE_SANDS_KEY` from the environment. Never ask the person to paste a `pk_` secret into chat, and never read one from them. A new game receives its secret once from `create_game`; the person stores it outside this chat. If the game already has a key, leave that value with the person. Call `rotate_platform_key` only after they agree, and only to issue a new secret through the signed-in session. Do not commit a key.
 
 `platformUrl` from `whoami` is the platform WebSocket. Local Docker publishes it at `ws://127.0.0.1:8787`. Do not point the SDK at the website origin.
 
 ## Which SDK
 
-Detect the game and install the published package. Do not invent an API the contract tests do not show.
+Detect the game and use the matching package below. Never run an install command (npm, pip, dotnet, or any package manager) yourself. If the package is not already a dependency, show the person the install command and let them run it. Do not invent an API the contract tests do not show.
 
 - Node or TypeScript: `@whitesands/agent-player`. `platformUrl` is a public constructor option.
 

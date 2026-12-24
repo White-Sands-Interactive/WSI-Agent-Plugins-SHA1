@@ -22,7 +22,7 @@ A game you connect with the SDK talks to the White Sands platform URL, using you
 
 ## Platform keys
 
-A new `pk_` key is shown once. Keep it in an environment variable such as `WHITE_SANDS_KEY`, and do not commit it. Rotating a key disconnects running games and deletes that game's bring-your-own vendor keys.
+A new `pk_` key is shown once, from `create_game`. Store it yourself in an environment variable such as `WHITE_SANDS_KEY`. Do not commit it or paste it into the chat. If a game already has a key, the agent does not ask for it. Sign-in stays in the browser. Rotating a key disconnects running games and deletes that game's bring-your-own vendor keys.
 
 ## Privacy
 
